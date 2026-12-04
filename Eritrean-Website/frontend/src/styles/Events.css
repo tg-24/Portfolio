@@ -1,5 +1,5 @@
 :root {
-  --events-bg: #faf1e5;
+  --events-bg: #f8eddf;
   --events-gradient-center: #fcf7ef;
   --events-gradient-edge: #f5e4cc;
 
@@ -13,4 +13,77 @@
   --events-green: #203b29;
 
   --events-shadow: rgba(125, 90, 40, 0.15);
+}
+
+.events-container {
+  flex: 1;
+  background-color: #f8eee0;
+  min-height: 85vh;
+}
+
+.events-container > header {
+  min-height: 40vh;
+  padding: 3rem 5%;
+  box-sizing: border-box;
+  background:
+    linear-gradient(
+      to right,
+      rgba(25, 54, 36, 1) 0%,
+      rgba(25, 54, 36, 0.85) 25%,
+      rgba(25, 54, 36, 0.3) 65%,
+      transparent 100%
+    ),
+    url("../assets/valley.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    bottom: 0;
+    left: 0;
+    background: url("../assets/gold_ribbon.png") center bottom / 100% 100%
+      no-repeat;
+    pointer-events: none;
+  }
+}
+
+.events-container > header > h2 {
+  font-size: 3rem;
+  color: white;
+  margin: 0;
+}
+
+.events-container > header > p {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.filter {
+  display: flex;
+  flex-direction: column;
+  font-size: 2rem;
+  color: var(--events-green);
+  background-color: var(--events-card-bg);
+  box-shadow: 2px 2px var(--events-card-border);
+  width: 20vw;
+  border-radius: 5px;
+  padding: 1rem;
+  > header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+}
+
+.events-container > main {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: transparent;
 }
