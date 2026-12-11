@@ -21,3 +21,16 @@ class Event(models.Model):
         WebUser, related_name="registered_users", blank=True
     )
     image = models.ImageField(upload_to="events/", blank=True, null=True)
+    category = models.CharField(
+        choices=[
+            ("cultural", "Cultural Celebrations"),
+            ("community", "Community Gatherings"),
+            ("food", "Food & Festivals"),
+            ("youth", "Youth Events"),
+            ("educational", "Educational Events"),
+            ("sports", "Sports & Recreation"),
+            ("fundraising", "Fundraisers"),
+            ("other", "Other"),
+        ],
+        default="other",
+    )

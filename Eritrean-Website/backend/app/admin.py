@@ -14,5 +14,13 @@ class WebAdmin(admin.ModelAdmin):
 
 @admin.register(Event)
 class EventAdmin(admin.ModelAdmin):
-    list_display = ["id", "title", "location", "start_time", "end_time", "image"]
+    list_display = [
+        "id",
+        "title",
+        "location",
+        "start_time",
+        "end_time",
+        "image",
+        "category",
+    ]
     filter_horizontal = ["roster"]
