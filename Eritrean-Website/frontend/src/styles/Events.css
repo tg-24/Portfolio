@@ -17,6 +17,7 @@
   --filter-border: #e9d9c1;
   --filter-heading: #203b29;
   --filter-label: #344737;
+  --filter-icon: #a67c38;
 
   --filter-input-bg: #fffdf8;
   --filter-input-border: #d8cbb8;
@@ -95,6 +96,8 @@
   padding: 1rem;
   font-weight: bold;
   margin-left: 4vw;
+  height: fit-content;
+  padding-bottom: 2rem;
   > header {
     display: flex;
     align-items: center;
@@ -114,6 +117,9 @@
   & > input::-webkit-calendar-picker-indicator {
     filter: invert(35%);
   }
+  & > input::-webkit-calendar-picker-indicator:hover {
+    cursor: pointer;
+  }
   & > input,
   & > .category-wrapper > select {
     padding: 0.7rem 1rem;
@@ -123,6 +129,9 @@
     border: 1px solid var(--filter-input-border);
     background-color: var(--filter-input-bg);
     margin-bottom: 1.5rem;
+    &:hover {
+      cursor: pointer;
+    }
   }
   & > .category-wrapper {
     & > select {
@@ -181,4 +190,36 @@
   &:hover {
     background-color: var(--filter-clear-hover);
   }
+}
+
+.events-container > main {
+  display: flex;
+}
+.events {
+  margin-left: 5vw;
+  > h3 {
+    margin: 0;
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--filter-heading);
+    &::after {
+      content: "";
+      width: 3.5vw;
+      height: 2px;
+      background-color: #c3964e;
+      display: flex;
+      margin-top: 1.5vh;
+    }
+  }
+}
+.events-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.events-list > article {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
 }
